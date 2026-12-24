@@ -154,16 +154,19 @@ Structures the financial justification and executive sign-off for automation ini
 
 ## AI & API Setup
 
-All five tools use a **proxy by default** — no API key required. This ensures the AI reviewer works out of the box for anyone accessing the tool, including recruiters or practitioners who may not have their own key.
+All five tools are bring-your-own-key (BYOK). Paste an API key into the AI panel and the reviewer works in your browser; the key is stored only in localStorage on your machine and never leaves it except in the request to the endpoint you choose. Nothing is sent to a shared proxy.
 
 **Using your own key and model:**
 
-The tools support any OpenAI-compatible endpoint. In the API settings panel (toggle "Custom Key"):
-- Paste your **Base URL** (e.g. `https://api.openai.com/v1`, `https://openrouter.ai/api/v1`, or any compatible endpoint)
+The tools support any OpenAI-compatible endpoint. The "Custom API" panel is open by default:
+- Paste your **Endpoint URL**, the full chat-completions path (e.g. `https://api.openai.com/v1/chat/completions`, `https://openrouter.ai/api/v1/chat/completions`, `http://localhost:11434/v1/chat/completions`)
 - Paste your **API Key**
-- Specify the **model name** (e.g. `gpt-4o`, `o1`, `gemini-2.5-pro`, `mistral-large`)
+- Optionally set the **model name** (e.g. `gpt-4o`, `gemini-2.5-pro`, `deepseek-chat`)
+- Click the AI review button. With no key set, the page shows a message and focuses the key field instead of sending a request.
 
-This means the tools are compatible with OpenAI, OpenRouter, Anthropic (via compatible wrappers), locally hosted models via Ollama, or any provider following the OpenAI API standard.
+This means the tools are compatible with OpenAI, OpenRouter, DeepSeek, locally hosted models via Ollama, or any provider following the OpenAI API standard.
+
+**Optional self-hosted proxy:** if you want a zero-key demo for visitors, deploy `worker-deepseek.js` as your own Cloudflare Worker with your own `DEEPSEEK_API_KEY` secret, then set `PROXY_URL` in the five HTML files to your worker URL and leave the toggle off. No proxy is bundled or enabled by default.
 
 Configuration is persisted in localStorage per tool and can be cleared with the × button.
 

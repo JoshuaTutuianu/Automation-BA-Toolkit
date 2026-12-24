@@ -1083,18 +1083,18 @@
     <!-- AI REVIEW -->
     <div class="card section ai-section">
         <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
-            <h2 style="margin-bottom: 0; padding-left: 0.875rem; border-left: 3px solid var(--amber);">AI Reviewer <span id="proxyBadge" class="status-badge">Proxy</span></h2>
+            <h2 style="margin-bottom: 0; padding-left: 0.875rem; border-left: 3px solid var(--amber);">AI Reviewer <span id="proxyBadge" class="status-badge">Custom API</span></h2>
             <div class="switch-wrap">
                 <label for="keyToggle" style="font-size:10px; font-weight:600; color:var(--text-muted); letter-spacing:0.1em; text-transform:uppercase; cursor:pointer;">Custom Key</label>
                 <label class="switch">
-                    <input type="checkbox" id="keyToggle" onchange="toggleManualKey()">
+                    <input type="checkbox" id="keyToggle" onchange="toggleManualKey()" checked>
                     <span class="slider"></span>
                 </label>
             </div>
         </div>
         <p class="ai-desc" style="padding-left: 0.875rem;">Submit all scores and notes to the AI for a narrative interpretation and final recommendation based on both hard scores and contextual notes.</p>
         
-        <div class="api-key-bar hidden" id="apiKeyBar">
+        <div class="api-key-bar" id="apiKeyBar">
             <div class="config-grid">
                 <div class="config-field">
                     <label>Endpoint URL (OpenAI Compatible)</label>
@@ -1445,7 +1445,7 @@
     const originalBtnHTML = btn.innerHTML;
 
     // --- CONFIGURATION ---
-    const PROXY_URL = 'https://nameless-sky-595c.joshuatutuianu128.workers.dev/';
+    const PROXY_URL = ''; // Optional custom proxy. Leave empty to use your own API key.
 
     const SYSTEM_PROMPT = `You are an expert RPA Business Analyst and automation consultant. You are reviewing a completed Process Assessment scorecard.
 
@@ -1509,6 +1509,13 @@ Your job is to:
         const customModel= document.getElementById('customModel').value.trim();
         const responseDiv = document.getElementById('ai-response');
         const useProxy   = !document.getElementById('keyToggle').checked;
+
+        if (!useProxy && !apiKey) {
+            document.getElementById('apiKeyBar').classList.remove('hidden');
+            document.getElementById('api_key').focus();
+            showToast('Paste an API key above to run the AI reviewer. It stays in your browser.');
+            return;
+        }
 
         if (useProxy && (!PROXY_URL || PROXY_URL.includes('your-worker-name'))) {
             document.getElementById('keyToggle').click();

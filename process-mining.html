@@ -292,18 +292,18 @@ h1,h2,h3,h4,h5,h6 { font-weight:700; color:var(--text-primary); }
         <div class="ai-heading-row">
           <div class="ai-heading-left">
             <h2 class="section-header" style="margin-bottom:0">AI Analysis</h2>
-            <span class="ai-status-badge proxy" id="aiStatusBadge">Proxy Active</span>
+            <span class="ai-status-badge custom" id="aiStatusBadge">Custom API</span>
           </div>
           <div class="ai-toggle-row">
             <label for="aiToggle">Custom Key</label>
             <label class="toggle-switch">
-              <input type="checkbox" id="aiToggle">
+              <input type="checkbox" id="aiToggle" checked>
               <span class="toggle-slider"></span>
             </label>
           </div>
         </div>
 
-        <div class="ai-config-bar" id="aiConfigBar">
+        <div class="ai-config-bar open" id="aiConfigBar">
           <div class="config-row"><input type="text" id="aiEndpoint" placeholder="Endpoint URL (default: https://api.openai.com/v1/chat/completions)"></div>
           <div class="config-row"><input type="text" id="aiModel" placeholder="Model (default: gpt-4o)"></div>
           <div class="config-row"><input type="password" id="aiApiKey" placeholder="API Key"></div>
@@ -425,7 +425,7 @@ h1,h2,h3,h4,h5,h6 { font-weight:700; color:var(--text-primary); }
 /* ================================================================
    CONSTANTS
    ================================================================ */
-const PROXY_URL = 'https://nameless-sky-595c.joshuatutuianu128.workers.dev/';
+const PROXY_URL = ''; // Optional custom proxy. Leave empty to use your own API key.
 const SYSTEM_PROMPT = 'You are a Senior RPA Business Analyst. You will be given structured process mining data extracted from a real event log. Analyze the data and return your findings in exactly four sections with these exact headings: Process Summary, Bottlenecks, RPA Suitability Assessment, Red Flags. Be specific, quantitative where possible, and direct. No preamble.';
 
 const SAMPLE_CSV = `case_id,activity,timestamp
@@ -1749,6 +1749,14 @@ async function callAiAnalysis() {
   const customUrl = aiEndpoint.value.trim();
   const customModel = aiModel.value.trim();
   const apiKey = aiApiKey.value.trim();
+
+  if (!useProxy && !apiKey) {
+    aiConfigBar.classList.add('open');
+    aiApiKey.focus();
+    aiErrorMessage.textContent = 'Paste an API key above to run the AI analysis. It stays in your browser.';
+    showAiState('error');
+    return;
+  }
 
   // Build user message
   const topPaths = appState.pathStats.slice(0, 5);

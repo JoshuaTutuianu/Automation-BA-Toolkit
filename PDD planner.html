@@ -1593,20 +1593,20 @@
                 <div class="ai-header-left">
                     <div class="ai-dot"></div>
                     <div>
-                        <div class="ai-title">AI BA Lead Review <span id="proxyBadge" class="status-badge">Proxy</span></div>
+                        <div class="ai-title">AI BA Lead Review <span id="proxyBadge" class="status-badge">Custom API</span></div>
                         <div class="ai-subtitle">Evaluates PDD logic · Calculates ROI · Scores Stakeholder Value</div>
                     </div>
                     <div class="switch-wrap">
                         <label for="keyToggle" class="meta-label" style="margin-bottom:0; font-size:10px; cursor:pointer;">Custom Key</label>
                         <label class="switch">
-                            <input type="checkbox" id="keyToggle" onchange="toggleManualKey()">
+                            <input type="checkbox" id="keyToggle" onchange="toggleManualKey()" checked>
                             <span class="slider"></span>
                         </label>
                     </div>
                 </div>
                 <button class="btn-ai-start" id="startReviewBtn" onclick="startReview()">Review Blueprint →</button>
             </div>
-            <div class="api-key-bar hidden" id="apiKeyBar">
+            <div class="api-key-bar" id="apiKeyBar">
                 <div class="config-grid">
                     <div class="config-field">
                         <label>Endpoint URL (OpenAI Compatible)</label>
@@ -1863,7 +1863,7 @@
         let isThinking = false;
 
         // --- CONFIGURATION ---
-        const PROXY_URL = 'https://nameless-sky-595c.joshuatutuianu128.workers.dev/';
+        const PROXY_URL = ''; // Optional custom proxy. Leave empty to use your own API key.
         // ---------------------
 
         const SYSTEM_PROMPT = `You are a Senior RPA Business Analyst Lead reviewing an automation candidate blueprint. You evaluate process design with the rigor required for enterprise-grade automation (UiPath, Blue Prism, etc.) and B2B consulting standards.
@@ -1986,6 +1986,14 @@ Your job is to:
             const customModel = document.getElementById('customModel').value.trim();
             
             const useProxy = !document.getElementById('keyToggle').checked;
+
+            if (!useProxy && !manualApiKey) {
+                document.getElementById('apiKeyBar').classList.remove('hidden');
+                document.getElementById('apiKeyInput').focus();
+                showToast('Paste an API key above to run this review. It stays in your browser.');
+                isThinking = false;
+                return;
+            }
 
             if (useProxy && (!PROXY_URL || PROXY_URL.includes('your-worker-name'))) {
                 document.getElementById('apiKeyBar').classList.remove('hidden');
